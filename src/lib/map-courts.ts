@@ -11,16 +11,14 @@ export interface MapCourt {
   phone: string | null
   verified: boolean
   approximate: boolean
+  membersOnly: boolean
   note: string | null
 }
 
-const NIS = /nairobi international school|\bNIS\b/i
-
-/** Courts that can go on the public map: has a location, never NIS. */
+/** Courts that can go on the public map (anything with a location). */
 export function getMapCourts(): MapCourt[] {
   const out: MapCourt[] = []
   for (const c of HOME_MAP_COURTS) {
-    if (NIS.test(c.name)) continue
     const pos = c.plusCode
       ? plusCodeToLatLng(c.plusCode)
       : c.lat != null && c.lng != null
@@ -37,6 +35,7 @@ export function getMapCourts(): MapCourt[] {
       phone: c.phone ?? null,
       verified: c.verified,
       approximate: !!c.approximate && !c.plusCode,
+      membersOnly: !!c.membersOnly,
       note: c.note ?? null,
     })
   }

@@ -8,7 +8,7 @@
  * After you've visited a court in person, set `verified: true`. Its pin turns solid orange.
  * `setting` is 'indoor', 'outdoor' or 'unknown'. Only set it when you're sure.
  *
- * NIS is members-only: never add it here.
+ * `membersOnly: true` shows a "Members only" label on the court's card.
  */
 export type CourtSetting = 'indoor' | 'outdoor' | 'unknown'
 
@@ -28,6 +28,8 @@ export interface CourtEntry {
   note?: string
   /** True when the pin is a rough guess, shows "Pin location approximate" */
   approximate?: boolean
+  /** Shows a "Members only" label */
+  membersOnly?: boolean
 }
 
 export const HOME_MAP_COURTS: CourtEntry[] = [
@@ -42,6 +44,17 @@ export const HOME_MAP_COURTS: CourtEntry[] = [
     setting: 'indoor',
     verified: false,
     note: 'Splinters run · Saturday 5PM',
+  },
+  {
+    id: 'nis-lavington',
+    name: 'Nairobi International School (NIS)',
+    address: 'Lavington',
+    lat: -1.279,
+    lng: 36.772,
+    approximate: true, // old coordinates; replace with its plus code
+    setting: 'indoor',
+    membersOnly: true,
+    verified: false,
   },
 
   // ── From the owner's Google Maps list (29 Nov 2026) ─────────────────────
@@ -71,6 +84,7 @@ export const HOME_MAP_COURTS: CourtEntry[] = [
     plusCode: 'PRM7+9MV',
     phone: '020 3752917',
     setting: 'outdoor',
+    membersOnly: true,
     verified: false,
     note: 'Splinters run · Sunday 6PM',
   },

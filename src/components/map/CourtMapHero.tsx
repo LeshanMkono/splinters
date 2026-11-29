@@ -60,7 +60,7 @@ function popupHtml(c: MapCourt) {
     <p class="cm-line">🏀 ${SETTING_LABEL[c.setting]}</p>
     ${phone}
     ${c.note ? `<p class="cm-line cm-note">${esc(c.note)}</p>` : ''}
-    ${status}
+    ${c.membersOnly ? `<span class="cm-badge cm-members">Members only</span> ` : ''}${status}
     <div class="cm-actions">
       <a class="cm-btn cm-maps" href="${mapsLink(c)}" target="_blank" rel="noopener noreferrer" ${track('maps')}>Open in Maps</a>
       <a class="cm-btn cm-uber" href="${uberLink(c)}" target="_blank" rel="noopener noreferrer" ${track('uber')}>Open with Uber</a>
