@@ -12,6 +12,8 @@
  * - metaDescription: aim for 160 characters or fewer, with the focus keyword and the hook.
  * - intro: first paragraph. Must contain the focus keyword once.
  * - hookDraft: true = Claude's draft hook, owner to confirm after a visit.
+ * - Hook templates (owner's lists): Comparison & Reality-Check, Blunt Call Out, Unpopular Opinion.
+ *   See the playbook's "Your hook templates" pages.
  * - noindex: true keeps the page out of Google until it has enough real info.
  *
  * Run `node scripts/check-court-seo.mjs` after editing to check lengths and keyword counts.
@@ -58,10 +60,10 @@ export const COURT_SEO: CourtSeo[] = [
     area: 'Lavington',
     focusKeyword: 'indoor basketball court in Lavington',
     sentiment: 'negative',
-    hook: "Indoor and out of the rain. The catch: no walk-ins, it's members only.",
-    metaTitle: 'Indoor Basketball Court in Lavington: No Walk-Ins, Sorry',
+    hook: "Sorry, but it's members only. Indoor and out of the rain, just not for walk-ins.",
+    metaTitle: 'Indoor Basketball Court in Lavington? Sorry, Members Only',
     metaDescription:
-      'The indoor basketball court in Lavington at Nairobi International School is members only. Here is what that means, plus open courts nearby.',
+      'Sorry, but the indoor basketball court in Lavington at Nairobi International School is members only. Here is what that means, plus open courts nearby.',
     intro:
       "Nairobi International School (NIS) has an indoor basketball court in Lavington, and it's members only. That's the catch: you can't just turn up with a ball. Here's what we know about access, and where to play if you're not on the list.",
   },
@@ -170,11 +172,11 @@ export const COURT_SEO: CourtSeo[] = [
     area: null,
     focusKeyword: 'USIU basketball court',
     sentiment: 'negative',
-    hook: 'Campus court rules: students play hard, run all day and will make you work for every bucket.',
+    hook: "You won't like hearing this, but campus courts play harder than you think. Students run all day and make you work for every bucket.",
     hookDraft: true,
-    metaTitle: 'USIU Basketball Court: Students Will Run You Off the Floor',
+    metaTitle: "USIU Basketball Court: You Won't Like Hearing This",
     metaDescription:
-      'The USIU basketball court is a campus court where students play hard and fast. Get directions and nearby courts before you lace up.',
+      "You won't like hearing this, but the USIU basketball court is a campus court where students play hard and fast. Get directions and nearby courts.",
     intro:
       "The USIU basketball court sits on the USIU-Africa campus. Campus courts have a reputation: students play hard, run all day and don't care who you are. Whether outside players can get on is [not yet confirmed].",
   },
@@ -241,10 +243,10 @@ export const COURT_SEO: CourtSeo[] = [
     area: 'Parklands',
     focusKeyword: 'basketball court in Parklands',
     sentiment: 'negative',
-    hook: "A great Sunday run. The catch: it's a members club.",
-    metaTitle: 'Basketball Court in Parklands: Great Run, Members Only',
+    hook: "The part people leave out about the Sunday run: it's a members club.",
+    metaTitle: 'Basketball Court in Parklands: The Part People Leave Out',
     metaDescription:
-      'Parklands Sports Club is the basketball court in Parklands where Splinters runs on Sundays at 6PM. It is a members club, so read this first.',
+      'Here is the part people leave out: the basketball court in Parklands hosts the Splinters Sunday 6PM run, and it is a members club. Read this first.',
     intro:
       "Parklands Sports Club is the basketball court in Parklands where the Splinters Sunday run happens, at 6PM. It's a members club, so you can't just walk in off Parklands Road. Here's what to know before you go.",
   },
