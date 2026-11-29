@@ -1,5 +1,5 @@
 import { auth } from '@/lib/auth'
-import { createServerClient } from '@/lib/supabase'
+import { createServerClient, createServiceClient } from '@/lib/supabase'
 import { redirect } from 'next/navigation'
 import { DashboardNav } from '@/components/layout/DashboardNav'
 import { MembersTab } from '@/components/admin/MembersTab'
@@ -41,6 +41,19 @@ export default async function AdminPage() {
 
   const adminUser = userRes.data
 
+  // Court-map outbound clicks (table is service-role only; this page is admin-gated above)
+  const svc = createServiceClient()
+  const weekAgo = new Date(new Date().getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
+  const countClicks = async (target: 'uber' | 'maps', since?: string) => {
+    let q = svc.from('outbound_clicks').select('id', { count: 'exact', head: true }).eq('target', target)
+    if (since) q = q.gte('created_at', since)
+    const { count } = await q
+    return count ?? 0
+  }
+  const [uberAll, uberWeek, mapsAll, mapsWeek] = await Promise.all([
+    countClicks('uber'), countClicks('uber', weekAgo), countClicks('maps'), countClicks('maps', weekAgo),
+  ])
+
   return (
     <>
       <DashboardNav user={adminUser} />
@@ -49,6 +62,22 @@ export default async function AdminPage() {
           <p className="text-xs font-mono text-mid uppercase tracking-widest mb-1">Admin Panel</p>
           <h1 className="font-display text-4xl text-navy">CONTROL CENTRE</h1>
         </div>
+
+        <section className="grid grid-cols-2 gap-3 mb-8 max-w-xl">
+          <div className="bg-white border border-gray-200 rounded-xl p-4">
+            <p className="text-xs font-mono text-black uppercase tracking-widest">Sent to Uber</p>
+            <p className="font-display text-4xl text-black">{uberAll}</p>
+            <p className="text-xs text-black">{uberWeek} in the last 7 days</p>
+          </div>
+          <div className="bg-white border border-gray-200 rounded-xl p-4">
+            <p className="text-xs font-mono text-black uppercase tracking-widest">Opened in Maps</p>
+            <p className="font-display text-4xl text-black">{mapsAll}</p>
+            <p className="text-xs text-black">{mapsWeek} in the last 7 days</p>
+          </div>
+          <p className="col-span-2 text-xs text-black">
+            Clicks from the homepage court map. Uber doesn&apos;t share whether a ride was booked.
+          </p>
+        </section>
 
         <AdminTabsClient
           members={membersRes.data ?? []}
