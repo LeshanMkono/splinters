@@ -6,7 +6,8 @@ import 'leaflet-gesture-handling/dist/leaflet-gesture-handling.css'
 import type { Map as LeafletMap, LayerGroup, MapOptions } from 'leaflet'
 import type { MapCourt } from '@/lib/map-courts'
 
-const NAIROBI: [number, number] = [-1.2864, 36.8172]
+// Default view: central Nairobi (Westlands–CBD–Kileleshwa), zoomed in
+const NAIROBI: [number, number] = [-1.2650, 36.8050]
 const ORANGE = '#F4622A'
 const NAVY = '#1B2B6B'
 
@@ -106,8 +107,10 @@ export default function CourtMapHero({ courts }: { courts: MapCourt[] }) {
       L.Map.addInitHook('addHandler', 'gestureHandling', GestureHandling)
 
       const map = L.map(elRef.current, {
-        center: NAIROBI,
-        zoom: 12,
+        // phones: nudge north so Gigiri pins clear the filter buttons
+        center: window.innerWidth < 640 ? [NAIROBI[0] + 0.01, NAIROBI[1]] : NAIROBI,
+        zoom: 12.5,
+        zoomSnap: 0.5,
         zoomControl: false,
         // one-finger swipes scroll the page on phones; ctrl/⌘+scroll zooms on desktop
         gestureHandling: true,
@@ -157,11 +160,6 @@ export default function CourtMapHero({ courts }: { courts: MapCourt[] }) {
       // Phones/tablets: tap opens it (Leaflet's default click).
       if (canHover) marker.on('mouseover', () => marker.openPopup())
       marker.addTo(layer)
-    }
-    if (shown.length > 1) {
-      map.fitBounds(L.latLngBounds(shown.map(c => [c.lat, c.lng] as [number, number])), { padding: [40, 40], maxZoom: 14 })
-    } else if (shown.length === 1) {
-      map.setView([shown[0].lat, shown[0].lng], 14)
     }
   }, [ready, shown])
 
