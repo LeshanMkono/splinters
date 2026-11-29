@@ -6,6 +6,21 @@ import { COURTS } from '@/lib/courts-data'
 import Link from 'next/link'
 import { Lock } from 'lucide-react'
 import Image from 'next/image'
+import type { Metadata } from 'next'
+import { CourtDirectory } from '@/components/courts/CourtDirectory'
+
+export const metadata: Metadata = {
+  title: { absolute: 'Basketball Courts in Nairobi: Find a Great Game Near You' },
+  description:
+    'Basketball courts in Nairobi, mapped by players: public, indoor and members-only courts with directions. Find a court near you and get in a game today.',
+  alternates: { canonical: 'https://splinters.co.ke/courts' },
+  openGraph: {
+    url: 'https://splinters.co.ke/courts',
+    title: 'Basketball Courts in Nairobi: Find a Great Game Near You',
+    description:
+      'Basketball courts in Nairobi, mapped by players: public, indoor and members-only courts with directions. Find a court near you and get in a game today.',
+  },
+}
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +40,7 @@ export default async function CourtsPage() {
         ) : (
           <AnonymousCourtsView />
         )}
+        <CourtDirectory />
       </main>
       <Footer />
     </>

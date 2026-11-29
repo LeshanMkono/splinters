@@ -1,5 +1,6 @@
 import { HOME_MAP_COURTS, type CourtSetting } from '@/data/courts'
 import { plusCodeToLatLng } from '@/lib/plus-code'
+import { COURT_SEO } from '@/data/court-seo'
 
 export interface MapCourt {
   id: string
@@ -13,6 +14,8 @@ export interface MapCourt {
   approximate: boolean
   membersOnly: boolean
   note: string | null
+  /** /courts/<slug> page, if the court has one */
+  pageSlug: string | null
 }
 
 /** Courts that can go on the public map (anything with a location). */
@@ -37,6 +40,7 @@ export function getMapCourts(): MapCourt[] {
       approximate: !!c.approximate && !c.plusCode,
       membersOnly: !!c.membersOnly,
       note: c.note ?? null,
+      pageSlug: COURT_SEO.find(s => s.id === c.id)?.slug ?? null,
     })
   }
   return out
