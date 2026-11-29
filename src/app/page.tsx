@@ -94,7 +94,7 @@ export default function HomePage() {
                 FIND YOUR<br /><span className="text-[#F4622A]">COURT.</span>
               </h1>
               <p className="text-white text-[15px] leading-[1.75] mb-7 max-w-[480px]">
-                Tap any orange pin to see the court, then open it in Maps or get an Uber straight there. Weekend runs every Saturday at 5PM and Sunday at 6PM.
+                Basketball in Nairobi, mapped by players. Tap any orange pin to see the court, then open it in Maps or get an Uber straight there. Weekend runs every Saturday at 5PM and Sunday at 6PM.
               </p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="/auth/register" className="inline-block px-8 py-3.5 bg-[#F4622A] text-white text-[13px] font-bold tracking-[0.07em] uppercase hover:bg-[#D4501F] transition-colors">Join Free →</Link>

@@ -27,11 +27,11 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://splinters.co.ke'),
   title: {
-    default: 'Splinters Basketball — Nairobi Pickup Community',
+    default: 'Basketball in Nairobi: Find Courts and Great Pickup Runs',
     template: '%s | Splinters Basketball',
   },
   description:
-    'Nairobi\'s pickup basketball community. Vote on games, track payments, and find courts. Every Saturday & Sunday.',
+    'Basketball in Nairobi starts here: a map of courts, weekend pickup runs and a community where you walk in a stranger and leave with your people.',
   openGraph: {
     siteName: 'Splinters Basketball',
     locale: 'en_KE',

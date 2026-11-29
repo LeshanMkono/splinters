@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { getCourtPages } from "@/lib/court-pages";
 
 const BASE = "https://splinters.co.ke";
 const NOW = new Date();
@@ -23,5 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...blogPosts];
+  const courtPages = getCourtPages()
+    .filter((p) => !p.seo.noindex)
+    .map((p) => ({
+      url: `${BASE}/courts/${p.seo.slug}`,
+      lastModified: NOW,
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    }));
+
+  return [...staticPages, ...courtPages, ...blogPosts];
 }
