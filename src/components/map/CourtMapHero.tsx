@@ -44,25 +44,27 @@ function pinHtml(verified: boolean) {
 }
 
 function popupHtml(c: MapCourt) {
-  const where = c.area ? `${esc(c.area)}, Nairobi` : 'Nairobi'
   const status = c.verified
     ? `<span class="cm-badge cm-ok">✓ Verified by Splinters</span>`
-    : c.source === 'splinters'
+    : c.approximate
       ? `<span class="cm-badge cm-warn">Pin location approximate</span>`
-      : `<span class="cm-badge cm-warn">Not yet verified · from OpenStreetMap</span>`
+      : `<span class="cm-badge cm-warn">Not yet verified</span>`
   const track = (t: string) =>
     `data-track="${t}" data-court-id="${esc(c.id)}" data-court-name="${esc(c.name)}"`
+  const phone = c.phone
+    ? `<p class="cm-line">📞 <a class="cm-tel" href="tel:${esc(c.phone.replace(/[^\d+]/g, ''))}">${esc(c.phone)}</a></p>`
+    : ''
   return `<div class="cm-pop">
     <p class="cm-name">${esc(c.name)}</p>
-    <p class="cm-line">📍 ${where}</p>
+    <p class="cm-line">📍 ${esc(c.address)}</p>
     <p class="cm-line">🏀 ${SETTING_LABEL[c.setting]}</p>
+    ${phone}
     ${c.note ? `<p class="cm-line cm-note">${esc(c.note)}</p>` : ''}
     ${status}
     <div class="cm-actions">
       <a class="cm-btn cm-maps" href="${mapsLink(c)}" target="_blank" rel="noopener noreferrer" ${track('maps')}>Open in Maps</a>
       <a class="cm-btn cm-uber" href="${uberLink(c)}" target="_blank" rel="noopener noreferrer" ${track('uber')}>Open with Uber</a>
     </div>
-    ${c.source === 'osm' ? `<p class="cm-id">${esc(c.id)}</p>` : ''}
   </div>`
 }
 

@@ -4,9 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/sync-osm-courts.mjs --soft",
     "build": "next build",
-    "courts:sync": "node scripts/sync-osm-courts.mjs",
     "start": "next start",
     "lint": "next lint"
   },

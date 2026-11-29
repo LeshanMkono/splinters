@@ -1,62 +1,49 @@
-import osm from '@/data/osm-courts.json'
-import { COURT_OVERRIDES, RUN_VENUES, type CourtSetting } from '@/data/court-overrides'
+import { HOME_MAP_COURTS, type CourtSetting } from '@/data/courts'
+import { plusCodeToLatLng } from '@/lib/plus-code'
 
 export interface MapCourt {
   id: string
   name: string
-  area: string | null
+  address: string
   lat: number
   lng: number
   setting: CourtSetting
+  phone: string | null
   verified: boolean
+  approximate: boolean
   note: string | null
-  source: 'osm' | 'splinters'
-}
-
-interface OsmCourt {
-  id: string
-  name: string | null
-  area: string | null
-  street: string | null
-  lat: number
-  lng: number
-  setting: CourtSetting
 }
 
 const NIS = /nairobi international school|\bNIS\b/i
 
-/** Public homepage courts: OSM data + run venues, overrides applied, NIS never included. */
+/** Courts that can go on the public map: has a location, never NIS. */
 export function getMapCourts(): MapCourt[] {
-  const fromOsm: MapCourt[] = (osm.courts as OsmCourt[]).map(c => ({
-    id: c.id,
-    name: c.name ?? 'Basketball court',
-    area: c.area ?? c.street,
-    lat: c.lat,
-    lng: c.lng,
-    setting: c.setting,
-    verified: false,
-    note: null,
-    source: 'osm',
-  }))
-  const manual: MapCourt[] = RUN_VENUES.map(v => ({ ...v, note: v.note ?? null, source: 'splinters' }))
-
-  return [...manual, ...fromOsm]
-    .map(c => {
-      const o = COURT_OVERRIDES[c.id]
-      if (!o) return c
-      if (o.hidden) return null
-      return {
-        ...c,
-        name: o.name ?? c.name,
-        area: o.area ?? c.area,
-        setting: o.setting ?? c.setting,
-        lat: o.lat ?? c.lat,
-        lng: o.lng ?? c.lng,
-        verified: o.verified ?? c.verified,
-        note: o.note ?? c.note,
-      }
+  const out: MapCourt[] = []
+  for (const c of HOME_MAP_COURTS) {
+    if (NIS.test(c.name)) continue
+    const pos = c.plusCode
+      ? plusCodeToLatLng(c.plusCode)
+      : c.lat != null && c.lng != null
+        ? { lat: c.lat, lng: c.lng }
+        : null
+    if (!pos) continue
+    out.push({
+      id: c.id,
+      name: c.name,
+      address: c.address,
+      lat: pos.lat,
+      lng: pos.lng,
+      setting: c.setting,
+      phone: c.phone ?? null,
+      verified: c.verified,
+      approximate: !!c.approximate && !c.plusCode,
+      note: c.note ?? null,
     })
-    .filter((c): c is MapCourt => c !== null && !NIS.test(c.name))
+  }
+  return out
 }
 
-export const OSM_GENERATED_AT: string | null = osm.generatedAt
+/** Courts on the list that still need a plus code before they can be pinned. */
+export function getCourtsMissingLocation(): string[] {
+  return HOME_MAP_COURTS.filter(c => !c.plusCode && (c.lat == null || c.lng == null)).map(c => c.name)
+}
