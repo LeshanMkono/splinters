@@ -1,8 +1,9 @@
 import type { Court } from '@/types'
 
 /**
- * Static data for 31 verified basketball courts in Nairobi.
- * Coordinates are approximate — verify in Google Maps before production.
+ * Legacy court list used by the members-only /courts page.
+ * NOT verified: an Oct 2026 audit found most of these coordinates wrong.
+ * The public homepage map uses src/lib/map-courts.ts (OpenStreetMap) instead.
  * Featured courts: Olive Crescent, Parklands Sports Club, NIS Lavington.
  */
 export const COURTS: Court[] = [

@@ -6,6 +6,7 @@ import type { NextConfig } from "next";
 // - maps.googleapis.com / maps.gstatic.com — Google Maps JS API, loaded in
 //                           CourtsMapClient.tsx
 // - lh3.googleusercontent.com — Google account avatar images
+// - tile.openstreetmap.org — map tiles for the homepage court map (Leaflet)
 // Fonts are self-hosted via next/font (no fonts.googleapis.com / gstatic
 // font requests). Geolocation is not requested anywhere in the app (the
 // courts map uses a fixed Nairobi center, not navigator.geolocation).
@@ -18,7 +19,7 @@ const CSP = [
   `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ""}https://maps.googleapis.com https://maps.gstatic.com`,
   // Google Maps controls are styled via inline <style> it injects itself.
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com https://maps.gstatic.com https://*.googleapis.com https://*.ggpht.com",
+  "img-src 'self' data: blob: https://*.supabase.co https://lh3.googleusercontent.com https://maps.gstatic.com https://*.googleapis.com https://*.ggpht.com https://tile.openstreetmap.org",
   "font-src 'self' data:",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://maps.googleapis.com https://maps.gstatic.com",
   "frame-src 'none'",

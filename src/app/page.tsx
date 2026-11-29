@@ -1,14 +1,16 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
+import { getMapCourts } from '@/lib/map-courts'
 
-const SLIDES = [
-  { id: 0, src: '/images/hero-1.jpg', label: 'Olive Crescent · Kileleshwa · Saturday 5PM' },
-  { id: 1, src: '/images/hero-2.jpg', label: 'Parklands Sports Club · Sunday 6PM' },
-  { id: 2, src: '/images/hero-3.jpg', label: 'Splinters Basketball · Nairobi · Every Weekend' },
-]
+const CourtMapHero = dynamic(() => import('@/components/map/CourtMapHero'), {
+  ssr: false,
+  loading: () => <div className="w-full h-[64vh] min-h-[380px] max-h-[720px] bg-white" />,
+})
+const MAP_COURTS = getMapCourts()
 
 const GALLERY = [
   { src: '/images/court-1.jpg', district: 'Kileleshwa · Saturday 5PM', name: 'Olive Crescent International School' },
@@ -16,35 +18,14 @@ const GALLERY = [
 ]
 
 export default function HomePage() {
-  const [current, setCurrent] = useState(0)
-  const [label, setLabel] = useState(SLIDES[0].label)
-  const [labelVisible, setLabelVisible] = useState(true)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   useEffect(() => {
     const fn = () => setScrolled(window.scrollY > 20)
     window.addEventListener('scroll', fn, { passive: true })
     return () => window.removeEventListener('scroll', fn)
   }, [])
-
-  const resetTimer = () => {
-    if (timerRef.current) clearInterval(timerRef.current)
-    timerRef.current = setInterval(() => setCurrent(c => (c + 1) % SLIDES.length), 8000)
-  }
-
-  useEffect(() => { resetTimer(); return () => { if (timerRef.current) clearInterval(timerRef.current) } }, [])
-
-  useEffect(() => {
-    setLabelVisible(false)
-    const t = setTimeout(() => { setLabel(SLIDES[current].label); setLabelVisible(true) }, 350)
-    return () => clearTimeout(t)
-  }, [current])
-
-  const goSlide = (i: number) => { setCurrent(i); resetTimer() }
-  const nextSlide = () => goSlide((current + 1) % SLIDES.length)
-  const prevSlide = () => goSlide((current - 1 + SLIDES.length) % SLIDES.length)
 
   return (
     <>
@@ -102,39 +83,18 @@ export default function HomePage() {
 
       <main>
         <section id="hero" style={{paddingTop:'68px', background:'#1B2B6B'}}>
-          <div className="relative w-full overflow-hidden" style={{height:'58vh', minHeight:'300px', maxHeight:'560px'}}>
-            {SLIDES.map((slide, i) => (
-              <div key={slide.id} className="absolute inset-0 transition-opacity duration-[1200ms]" style={{opacity: i === current ? 1 : 0}}>
-                <Image
-                  src={slide.src}
-                  alt={slide.label}
-                  fill
-                  sizes="100vw"
-                  priority={i === 0}
-                  className="object-cover"
-                />
-                <div className="absolute inset-0" style={{background:'linear-gradient(180deg, rgba(0,0,0,0.08) 0%, rgba(0,0,0,0) 35%, rgba(27,43,107,0.55) 85%, rgba(27,43,107,0.95) 100%)'}} />
-              </div>
-            ))}
-            <button onClick={prevSlide} className="absolute left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center text-white text-xl border border-white/30 bg-white/10 backdrop-blur-sm hover:bg-[#F4622A] hover:border-[#F4622A] transition-all">&#8249;</button>
-            <button onClick={nextSlide} className="absolute right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center text-white text-xl border border-white/30 bg-white/10 backdrop-blur-sm hover:bg-[#F4622A] hover:border-[#F4622A] transition-all">&#8250;</button>
-            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex gap-1.5 items-center">
-              {SLIDES.map((_, i) => (
-                <button key={i} onClick={() => goSlide(i)} className="h-1.5 rounded-full transition-all duration-300" style={{width: i===current?'22px':'7px', background: i===current?'#F4622A':'rgba(255,255,255,0.35)'}} />
-              ))}
-            </div>
-          </div>
+          <CourtMapHero courts={MAP_COURTS} />
 
           <div className="bg-[#1B2B6B] px-8 pt-9 pb-12">
             <div className="max-w-[1160px] mx-auto">
-              <p className="flex items-center gap-2.5 mb-3.5 transition-opacity duration-350" style={{fontFamily:'var(--font-mono), monospace', fontSize:'10px', letterSpacing:'0.22em', textTransform:'uppercase', color:'#F4622A', opacity: labelVisible ? 1 : 0}}>
-                <span className="block w-6 h-0.5 bg-[#F4622A] flex-shrink-0" />{label}
+              <p className="flex items-center gap-2.5 mb-3.5" style={{fontFamily:'var(--font-mono), monospace', fontSize:'10px', letterSpacing:'0.22em', textTransform:'uppercase', color:'#F4622A'}}>
+                <span className="block w-6 h-0.5 bg-[#F4622A] flex-shrink-0" />Olive Crescent · Saturday 5PM · Parklands · Sunday 6PM
               </p>
               <h1 className="text-white leading-[0.93] mb-[18px]" style={{fontFamily:'var(--font-bebas), sans-serif', fontSize:'clamp(52px, 8vw, 100px)', letterSpacing:'0.01em'}}>
                 FIND YOUR<br /><span className="text-[#F4622A]">COURT.</span>
               </h1>
-              <p className="text-white/65 text-[15px] leading-[1.75] mb-7 max-w-[480px]">
-                Find basketball courts across Nairobi. Weekend runs every Saturday at 5PM and Sunday at 6PM. Join the community.
+              <p className="text-white text-[15px] leading-[1.75] mb-7 max-w-[480px]">
+                Tap any orange pin to see the court, then open it in Maps or get an Uber straight there. Weekend runs every Saturday at 5PM and Sunday at 6PM.
               </p>
               <div className="flex gap-3 flex-wrap">
                 <Link href="/auth/register" className="inline-block px-8 py-3.5 bg-[#F4622A] text-white text-[13px] font-bold tracking-[0.07em] uppercase hover:bg-[#D4501F] transition-colors">Join Free →</Link>
